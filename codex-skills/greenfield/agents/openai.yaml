@@ -1,0 +1,4 @@
+interface:
+  display_name: "Greenfield"
+  short_description: "Clean-room behavioral spec extraction"
+  default_prompt: "Use $greenfield to reverse engineer this target into clean behavioral specs with provenance."

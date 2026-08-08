@@ -4,9 +4,11 @@
 
 Greenfield reads source code, documentation, SDKs, runtime behavior, and binaries, then produces behavioral specifications, test vectors, acceptance criteria, and a full provenance trail. The output describes *what* the software does — not *how* any particular codebase does it — so a fresh implementation team can build against the specs without inheriting the original's internal structure.
 
-Greenfield is a [Claude Code](https://claude.com/claude-code) plugin. It runs inside the `claude` CLI and uses Claude agents as the workers that read code, write specs, and audit output.
+Greenfield is available as a [Claude Code](https://claude.com/claude-code) plugin and as a Codex skill. The Claude plugin runs inside the `claude` CLI and uses Claude agents as the workers that read code, write specs, and audit output. The Codex skill wraps the same methodology for Codex sessions.
 
 ## Installation
+
+### Claude Code plugin
 
 ```bash
 /plugin marketplace add prime-radiant-inc/prime-radiant-marketplace
@@ -14,6 +16,24 @@ Greenfield is a [Claude Code](https://claude.com/claude-code) plugin. It runs in
 ```
 
 Restart Claude Code after installing.
+
+### Codex skill
+
+Install the `codex-skills/greenfield` folder as a Codex skill:
+
+```bash
+python ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
+  --repo prime-radiant-inc/greenfield \
+  --path codex-skills/greenfield
+```
+
+Or copy the folder directly into your Codex skills directory:
+
+```bash
+cp -R codex-skills/greenfield ~/.codex/skills/greenfield
+```
+
+Restart Codex after installing so the `$greenfield` skill is discovered.
 
 ## Usage
 

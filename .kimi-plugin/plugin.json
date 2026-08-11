@@ -1,0 +1,31 @@
+{
+  "name": "greenfield",
+  "version": "0.1.0",
+  "description": "Reverse engineer clean behavioral specs from any codebase",
+  "author": {
+    "name": "Prime Radiant, Inc."
+  },
+  "homepage": "https://github.com/prime-radiant-inc/greenfield",
+  "license": "Apache-2.0",
+  "keywords": [
+    "reverse-engineering",
+    "behavioral-specifications",
+    "provenance",
+    "code-analysis",
+    "spec-extraction"
+  ],
+  "skills": "./skills/",
+  "skillInstructions": "Kimi Code tool mapping for Greenfield skills, agents, and commands:\n\n- When Greenfield says to dispatch `greenfield:analyzer` or `greenfield:sanitizer` via the Agent/Task tool, use Kimi Code's `Agent` tool with `subagent_type: \"coder\"`. Paste the full role prompt (role, skill to follow, input, output, definition of done) into `prompt` and give a short `description`. Do not pass `greenfield:analyzer`, `greenfield:sanitizer`, or `general-purpose` as `subagent_type`.\n- For read-only exploration roles (reconnaissance, inventory, gap scanning), `subagent_type: \"explore\"` is also appropriate.\n- There is no `model` override parameter on Kimi's `Agent` tool; ignore the `model: \"haiku\"` overrides mentioned in commands/analyze.md.\n- When Greenfield refers to `TodoWrite`, use Kimi Code's `TodoList` tool.\n- When Greenfield refers to the `Skill` tool or to loading a skill, use Kimi Code's native `Skill` tool.\n- `WebFetch` maps to Kimi Code's `FetchURL`; `WebSearch` maps to Kimi Code's `WebSearch`. Use `Read`, `Write`, `Edit`, `Bash`, `Grep`, `Glob` by their actual names.\n- When Greenfield says to use `AskUserQuestion` to present choices to the user, use Kimi Code's `AskUserQuestion` tool with 1 question and 2-4 concrete options, recommended option first with `(Recommended)` suffix. Do not render the choices as plain text unless `AskUserQuestion` is unavailable.\n- The LSP tool in allowed-tools lists has no Kimi equivalent; skip LSP-only steps.\n- Session-JSONL capture under `~/.claude/projects/...` (commands/analyze.md, 'Session capture' section) is Claude-Code-specific. It is already guarded as best-effort; under Kimi Code those files do not exist, so the capture is skipped automatically. Continue without it.\n- Keep the batching discipline from commands/analyze.md (cap ~4 parallel Agent dispatches per batch), and commit workspace output between batches as instructed.\n- The slash commands /analyze and /sanitize are defined in commands/analyze.md and commands/sanitize.md. If the user invokes /analyze or /sanitize and Kimi has not loaded them as commands, read the corresponding file and follow it as the procedure.",
+  "interface": {
+    "displayName": "Greenfield",
+    "shortDescription": "Reverse engineer clean behavioral specs from any codebase",
+    "longDescription": "Greenfield reads source code, documentation, SDKs, runtime behavior, and binaries, then produces behavioral specifications, test vectors, acceptance criteria, and a full provenance trail describing what the software does, so a fresh implementation team can build against the specs without inheriting the original's internal structure.",
+    "developerName": "Prime Radiant, Inc.",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/prime-radiant-inc/greenfield"
+  }
+}
